@@ -1,3 +1,6 @@
+# 1.0.0-beta.5
+- Fix free moving on top of other objects selecting the object under where you released
+
 # 1.0.0-beta.4
 - Fix MoveTransformControls being registered as MoveSelectionBy
 - Rebuild with fixed bindings, shouldn't break on Android anymore. Still crashes on iOS when selectin objects; likely also a wrong binding.

@@ -655,8 +655,9 @@ void TouchEditorUI::setupEvents() {
             dropSnapped = snapDraggedObject(touch, offset);
             commitFreeMoveUndo(touch);
         }
-
-        handleTap(touch, tapped, doubleTapped, m_swipeStart.getDistance(point));
+        else {
+            handleTap(touch, tapped, doubleTapped, m_swipeStart.getDistance(point));
+        }
 
         finishFreeMove(touch, dropSnapped);
 
