@@ -1,3 +1,6 @@
+# 1.0.0-beta.6
+- Fix a crash
+
 # 1.0.0-beta.5
 - Fix free moving on top of other objects selecting the object under where you released
 

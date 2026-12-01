@@ -71,14 +71,13 @@ cocos2d::CCPoint TouchHandler::rotatePoint(const cocos2d::CCPoint& point, bool i
 
 bool TouchHandler::init(EditorUI* editorUI) {
     m_editorUI = editorUI;
+    
     editorUI->addOnEnterCallback([this] {
         CCTouchDispatcher::get()->removeDelegate(m_editorUI);
-        m_editorUI->m_editorLayer->addChild(this);
-        setZOrder(m_editorUI->getZOrder() - 1);
     });
-    editorUI->addOnExitCallback([this] {
-        m_editorUI->m_editorLayer->removeChild(this);
-    });
+
+    m_editorUI->m_editorLayer->addChild(this);
+    setZOrder(m_editorUI->getZOrder() - 1);
 
     return true;
 }

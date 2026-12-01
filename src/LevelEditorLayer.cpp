@@ -1,5 +1,4 @@
 #include "LevelEditorLayer.hpp"
-#include "TouchHandler.hpp"
 
 void TouchLevelEditorLayer::forEachObject(geode::Function<void(GameObject*)> callback) {
     auto game = GJBaseGameLayer::get();
