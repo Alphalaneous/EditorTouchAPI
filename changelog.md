@@ -1,3 +1,6 @@
+# 1.0.0-beta.7
+- Fix touch not working (lol)
+
 # 1.0.0-beta.6
 - Fix a crash
 

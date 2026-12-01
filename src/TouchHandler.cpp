@@ -77,7 +77,7 @@ bool TouchHandler::init(EditorUI* editorUI) {
     });
 
     m_editorUI->m_editorLayer->addChild(this);
-    setZOrder(m_editorUI->getZOrder() - 1);
+    setZOrder(99);
 
     return true;
 }
