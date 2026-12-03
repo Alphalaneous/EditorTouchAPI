@@ -1,3 +1,6 @@
+# 1.0.0-beta.10
+- Make hooks Priority::Replace
+
 # 1.0.0-beta.9
 - Fix holding shift not taking precedense over Free Move
 

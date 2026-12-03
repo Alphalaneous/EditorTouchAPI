@@ -7,6 +7,9 @@
 using namespace geode::prelude;
 
 class $modify(TouchLevelEditorLayer, LevelEditorLayer) {
+    static void onModify(auto& self) {
+        (void) self.setHookPriority("LevelEditorLayer::objectsInRect", Priority::Replace);
+    }
 
     CCArray* objectsInRect(CCRect rect, bool ignoreLayerCheck);
     OBB2D* rotatedOBB2D(GameObject* object, CCPoint pivot, float degrees);

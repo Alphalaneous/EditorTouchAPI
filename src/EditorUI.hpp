@@ -17,6 +17,13 @@ class $modify(TouchEditorUI, EditorUI) {
         }
     };
 
+    static void onModify(auto& self) {
+        (void) self.setHookPriority("EditorUI::ccTouchBegan", Priority::Replace);
+        (void) self.setHookPriority("EditorUI::ccTouchMoved", Priority::Replace);
+        (void) self.setHookPriority("EditorUI::ccTouchEnded", Priority::Replace);
+        (void) self.setHookPriority("EditorUI::draw", Priority::Replace);
+    }
+
     static TouchEditorUI* get();
 
     bool init(LevelEditorLayer* editorLayer);

@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0-beta.3",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -8,7 +8,7 @@
 	},
 	"id": "alphalaneous.editor-touch-api",
 	"name": "Editor Touch API",
-	"version": "v1.0.0-beta.9",
+	"version": "v1.0.0-beta.10",
 	"developer": "Alphalaneous",
 	"description": "",
 	"dependencies": {
