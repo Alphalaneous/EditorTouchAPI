@@ -33,7 +33,7 @@ void TouchEditorUI::setupEvents() {
 
         auto keyboard = CCKeyboardDispatcher::get();
 
-        if (!keyboard->getShiftKeyPressed() && !m_freeMoveEnabled && !keyboard->getControlKeyPressed() && !keyboard->getCommandKeyPressed()) {
+        if (keyboard->getShiftKeyPressed() || (!m_freeMoveEnabled && !keyboard->getControlKeyPressed() && !keyboard->getCommandKeyPressed())) {
             ret = false;
             return;
         }

@@ -1,3 +1,6 @@
+# 1.0.0-beta.9
+- Fix holding shift not taking precedense over Free Move
+
 # 1.0.0-beta.8
 - Fix Free Move not taking precedence over swipe
 
