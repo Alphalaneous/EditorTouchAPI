@@ -1,3 +1,6 @@
+# 1.0.0-beta.8
+- Fix Free Move not taking precedence over swipe
+
 # 1.0.0-beta.7
 - Fix touch not working (lol)
 

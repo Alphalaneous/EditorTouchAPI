@@ -589,12 +589,13 @@ void TouchEditorUI::setupEvents() {
         auto keyboard = CCKeyboardDispatcher::get();
         bool swipeModifier = keyboard->getShiftKeyPressed();
 
+        if (canFreeMove(touch)) {
+            beginFreeMove(touch);
+        }
+        
         if (!m_spaceSwiping && (m_swipeEnabled || swipeModifier) && m_selectedMode == 3) {
             m_swipeActive = true;
             m_swipeEnd = m_swipeStart;
-        }
-        else if (canFreeMove(touch)) {
-            beginFreeMove(touch);
         }
 
         m_swipeSelected = m_swipeEnabled || swipeModifier;
