@@ -1,3 +1,7 @@
+# 1.0.0-beta.11
+- Fixed platformer controls breaking when the camera is rotated during playtest
+- Fixed platformer controls not firing event triggers 
+
 # 1.0.0-beta.10
 - Make hooks Priority::Replace
 

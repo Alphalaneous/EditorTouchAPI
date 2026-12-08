@@ -57,6 +57,7 @@ void TouchEditorUI::draw() {
 bool TouchEditorUI::ccTouchBegan(CCTouch* touch, CCEvent* event) {
     if (m_editorLayer->m_playbackMode == PlaybackMode::Playing) {
         m_editorLayer->m_uiLayer->ccTouchBegan(touch, nullptr);
+        return true;
     }
 
     if (handleTouchControlsBegin(touch)) {

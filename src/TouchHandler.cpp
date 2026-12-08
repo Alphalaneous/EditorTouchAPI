@@ -55,7 +55,11 @@ cocos2d::CCPoint TouchHandler::rotatePoint(const cocos2d::CCPoint& point, bool i
     CCPoint pivot = CCDirector::get()->getWinSize() / 2.f;
     auto editorLayer = LevelEditorLayer::get();
 
-    auto rot = editorLayer->m_gameState.m_cameraAngle * (inverse ? -1 : 1);
+    float rot = 0;
+    if (editorLayer->m_playbackMode != PlaybackMode::Playing) {
+        rot = editorLayer->m_gameState.m_cameraAngle * (inverse ? -1 : 1);
+    }
+
     float angleRadians = CC_DEGREES_TO_RADIANS(rot);
 
     float sinA = std::sinf(angleRadians);
