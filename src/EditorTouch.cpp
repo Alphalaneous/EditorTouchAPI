@@ -275,7 +275,7 @@ void TouchEditorUI::setupEvents() {
                 return;
             }*/
 
-            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_continueSwipe) {
+            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeEnd.getDistance(m_swipeStart) >= 4.f) {
                 return;
             }
 
