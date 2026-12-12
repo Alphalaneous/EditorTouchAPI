@@ -331,7 +331,7 @@ void TouchEditorUI::setupEvents() {
     });
 
     addEventListener(events::SwipeTouchMoved(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
-        if (m_spaceSwiping) {
+        if (m_spaceSwiping || !shouldContinueSwipe(touch)) {
             ret = false;
             return;
         }
