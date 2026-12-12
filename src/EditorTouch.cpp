@@ -263,7 +263,7 @@ void TouchEditorUI::setupEvents() {
     addEventListener(events::BeginPinchGesture(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
         if (m_touchID != -1 && m_unk2fc == -1 && !m_unk31c) {
             if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || 
-                ((m_swipeActive || m_swipeSelected) && m_swipeEnd.getDistance(m_swipeStart) >= 4.f)) {
+                ((m_swipeActive || m_swipeSelected) && m_selectedMode == 3 && m_swipeEnd.getDistance(m_swipeStart) >= 4.f)) {
                 return;
             }
 
