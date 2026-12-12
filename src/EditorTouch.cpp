@@ -587,13 +587,13 @@ void TouchEditorUI::setupEvents() {
             ret = true;
             return;
         }
-        
-        m_swipeStart = touch->getLocation();
 
         if (m_touchID != -1) {
             ret = false;
             return;
         }
+
+        m_swipeStart = touch->getLocation();
 
         if (m_undoObject) {
             m_undoObject->release();
