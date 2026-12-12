@@ -1,4 +1,5 @@
 #include "EditorUI.hpp"
+#include "Geode/loader/Log.hpp"
 #include "TouchHandler.hpp"
 #include "../include/Events.hpp"
 #include "../include/API.hpp"
@@ -261,6 +262,12 @@ void TouchEditorUI::setupEvents() {
     });
 
     addEventListener(events::BeginPinchGesture(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
+        log::info("m_touchID: {}", m_touchID);
+        log::info("m_unk2fc: {}", m_unk2fc);
+        log::info("m_snapObjectExists: {}", m_snapObjectExists);
+        log::info("m_swipeActive: {}", m_swipeActive);
+        log::info("m_swipeSelected: {}", m_swipeSelected);
+
         if (m_touchID != -1 && m_unk2fc == -1 && !m_unk31c) {
             if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeActive || m_swipeSelected) {
                 return;
