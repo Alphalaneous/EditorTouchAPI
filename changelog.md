@@ -1,5 +1,7 @@
 # 1.0.0-beta.12
 - Fix pinching to zoom not working while swipe is toggled
+- Fix swiping swapping fingers when not pinching and you tap with another finger
+- Fix swipe distance not being checked before placing an object
 
 # 1.0.0-beta.11
 - Fixed platformer controls breaking when the camera is rotated during playtest
