@@ -261,30 +261,27 @@ void TouchEditorUI::setupEvents() {
     });
 
     addEventListener(events::BeginPinchGesture(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
-        if (m_touchID == -1 || m_unk2fc != -1 || m_unk31c) {
-            ret = false;
+        if (m_touchID != -1 && m_unk2fc == -1 && !m_unk31c) {
+            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeActive || m_swipeSelected) {
+                return;
+            }
+
+            m_unk2fc = touch->getID();
+            m_unkPoint308 = touch->getLocation();
+            m_unk310 = m_unkPoint300.getDistance(m_unkPoint308);
+            m_unk314 = 24.5f;
+            m_unk318 = m_editorLayer->m_objectLayer->getScale();
+            m_unk31c = true;
+            m_unk31d = false;
+
+            stopSwipeTrigger(touch);
+
+            m_swipeActive = false;
+            m_swipeSelected = false;
+
+            ret = true;
             return;
         }
-
-        if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeActive || m_swipeSelected) {
-            ret = false;
-            return;
-        }
-
-        m_unk2fc = touch->getID();
-        m_unkPoint308 = touch->getLocation();
-        m_unk310 = m_unkPoint300.getDistance(m_unkPoint308);
-        m_unk314 = 24.5f;
-        m_unk318 = m_editorLayer->m_objectLayer->getScale();
-        m_unk31c = true;
-        m_unk31d = false;
-
-        stopSwipeTrigger(touch);
-
-        m_swipeActive = false;
-        m_swipeSelected = false;
-
-        ret = true;
     });
 
     addEventListener(events::MovePinchGesture(), [this] (cocos2d::CCTouch*& touch) {
@@ -568,13 +565,17 @@ void TouchEditorUI::setupEvents() {
     });
 
     addEventListener(events::BeginEditorTouch(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
-        m_swipeStart = touch->getLocation();
-
-        if (m_editorLayer->m_playbackMode == PlaybackMode::Playing) {
-            m_editorLayer->m_uiLayer->ccTouchBegan(touch, nullptr);
+        if (handleTouchControlsBegin(touch)) {
             ret = true;
             return;
         }
+
+        if (beginPinchGesture(touch)) {
+            ret = true;
+            return;
+        }
+        
+        m_swipeStart = touch->getLocation();
 
         if (m_touchID != -1) {
             ret = false;

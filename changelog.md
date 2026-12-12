@@ -1,3 +1,6 @@
+# 1.0.0-beta.12
+- Fix pinching to zoom not working while swipe is toggled
+
 # 1.0.0-beta.11
 - Fixed platformer controls breaking when the camera is rotated during playtest
 - Fixed platformer controls not firing event triggers 

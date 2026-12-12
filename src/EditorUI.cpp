@@ -60,14 +60,6 @@ bool TouchEditorUI::ccTouchBegan(CCTouch* touch, CCEvent* event) {
         return true;
     }
 
-    if (handleTouchControlsBegin(touch)) {
-        return true;
-    }
-
-    if (beginPinchGesture(touch)) {
-        return true;
-    }
-
     return beginEditorTouch(touch);
 }
 
