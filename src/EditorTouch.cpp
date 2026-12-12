@@ -271,7 +271,11 @@ void TouchEditorUI::setupEvents() {
         log::info("m_swipeSelected: {}", m_swipeSelected);
 
         if (m_touchID != -1 && m_unk2fc == -1 && !m_unk31c) {
-            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeActive || m_swipeSelected) {
+            /*if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_swipeActive || m_swipeSelected) {
+                return;
+            }*/
+
+            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists) {
                 return;
             }
 
