@@ -275,7 +275,7 @@ void TouchEditorUI::setupEvents() {
                 return;
             }*/
 
-            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists) {
+            if (GameManager::get()->getGameVariable(GameVar::DisablePinch) || m_snapObjectExists || m_continueSwipe) {
                 return;
             }
 
