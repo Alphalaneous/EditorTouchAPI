@@ -263,6 +263,8 @@ void TouchEditorUI::setupEvents() {
 
     addEventListener(events::BeginPinchGesture(), [this] (bool& ret, cocos2d::CCTouch*& touch) {
         log::info("m_touchID: {}", m_touchID);
+        log::info("touch id 2: {}", touch->getID());
+
         log::info("m_unk2fc: {}", m_unk2fc);
         log::info("m_snapObjectExists: {}", m_snapObjectExists);
         log::info("m_swipeActive: {}", m_swipeActive);
